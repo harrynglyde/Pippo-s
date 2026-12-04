@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try a scripted conversation, a counting game, and a make-a-story activity with Pippo in your browser.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Try Pippo · Browser preview</title>
+  <link rel="icon" href="assets/sprout.png">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="assets/mascot.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body class="demo-body">
+  <a class="skip-link" href="#demo-main">Skip to preview</a>
+  <header class="demo-header">
+    <div class="demo-wrap demo-topbar">
+      <a class="brand" href="index.html" aria-label="Back to the Pippo website"><img src="assets/sprout.png" width="40" height="40" alt="">Pippo</a>
+      <nav class="demo-nav" aria-label="Preview activities">
+        <a href="#home" data-route="home"><span aria-hidden="true">🏡</span> Home</a>
+        <a href="#talk" data-route="talk"><span aria-hidden="true">💬</span> Talk</a>
+        <a href="#games" data-route="games"><span aria-hidden="true">🎲</span> Games</a>
+      </nav>
+      <a class="grown-link" href="index.html#parents">For parents</a>
+    </div>
+  </header>
+
+  <main class="demo-wrap demo-main" id="demo-main">
+    <p class="demo-label">Browser preview <span>·</span> Scripted conversations</p>
+    <section data-view="home" class="demo-home">
+      <div class="demo-garden">
+        <canvas id="home-sprout" width="500" height="500" aria-label="Pippo the Sprout" role="img"></canvas>
+      </div>
+      <div class="demo-welcome">
+        <h1 tabindex="-1">Hi, I’m Pippo!</h1>
+        <p>Want to talk, count, or make up a story?</p>
+        <div class="demo-home-actions">
+          <a class="button sunny" href="#talk"><span aria-hidden="true">👋</span> Talk to Pippo</a>
+          <a class="button light-button" href="#games"><span aria-hidden="true">🎲</span> Pick a game</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="talk" hidden>
+      <div class="demo-section-title"><h1 tabindex="-1">Talk to Pippo</h1><p>Choose a prompt. You can play a recorded reply.</p></div>
+      <div class="talk-layout">
+        <aside class="talk-mascot"><canvas id="talk-sprout" width="400" height="400" aria-label="Animated Pippo mascot" role="img"></canvas><p id="sprout-state" role="status">Ready to talk</p></aside>
+        <div class="talk-panel">
+          <div id="messages" class="messages" role="log" aria-label="Scripted chat" aria-live="polite" aria-relevant="additions"></div>
+          <div class="ask-options" role="group" aria-label="Pick a scripted prompt">
+            <button type="button" data-prompt="robot">🤖 Ask about robots</button>
+            <button type="button" data-prompt="count">🍎 Count with Pippo</button>
+            <button type="button" data-prompt="riddle">💡 Ask for a riddle</button>
+          </div>
+          <div class="talk-controls"><button type="button" class="voice-button" id="voice-button" hidden>Play reply</button><button type="button" class="text-button" id="reset-chat">Start over</button></div>
+          <p id="voice-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section data-view="games" hidden>
+      <div class="demo-section-title"><h1 tabindex="-1">Pick a game</h1><p>Try two activities from Pippo’s playroom.</p></div>
+      <div class="demo-library">
+        <a class="demo-card" href="#count"><img src="tiles/count.webp" width="440" height="440" alt="" decoding="async"><span><strong>Counting</strong><small>Count the pictures</small></span></a>
+        <a class="demo-card" href="#story"><img src="tiles/story.webp" width="440" height="440" alt="" decoding="async"><span><strong>Make a story</strong><small>Pick what happens</small></span></a>
+      </div>
+    </section>
+
+    <section data-view="count" class="game-stage" hidden>
+      <div class="stage-bar"><a href="#games" class="game-back">Games</a><div><h1 tabindex="-1">Counting</h1><p id="count-progress"></p></div><button class="level-button" id="choose-level" type="button" aria-haspopup="dialog">Level 1</button></div>
+      <div id="count-board" class="game-content">
+        <h2 id="count-question" tabindex="-1"></h2>
+        <div id="count-objects" class="count-objects" role="img"></div>
+        <div id="count-answers" class="count-answers" role="group" aria-label="Choose a number"></div>
+        <p id="count-feedback" class="game-feedback" role="status"></p>
+        <button type="button" class="button sunny" id="count-next" hidden>Next round</button>
+      </div>
+      <div id="count-result" class="game-content" hidden>
+        <p class="result-icon" aria-hidden="true">🏆</p><h2 id="count-result-title" tabindex="-1">You did it!</h2>
+        <p id="count-score"></p>
+        <div class="stage-actions"><button id="count-replay" class="button sunny" type="button">Play again</button><a href="#games" class="button light-button">More games</a></div>
+      </div>
+    </section>
+
+    <section data-view="story" class="game-stage" hidden>
+      <div class="stage-bar"><a href="#games" class="game-back">Games</a><div><h1 tabindex="-1">Make a story</h1><p id="story-progress"></p></div><button id="story-restart" class="level-button" type="button">Start over</button></div>
+      <div id="story-board" class="game-content">
+        <div id="story-picks" class="story-picks" aria-label="Story choices"></div>
+        <h2 id="story-question" tabindex="-1"></h2>
+        <div id="story-options" class="story-options" role="group" aria-label="Choose what happens"></div>
+      </div>
+      <div id="story-result" class="game-content story-result" hidden>
+        <div id="story-ending-icons" class="story-picks" aria-hidden="true"></div>
+        <h2 id="story-title" tabindex="-1"></h2>
+        <p id="story-text"></p>
+        <div class="stage-actions"><button id="story-replay" class="button sunny" type="button">Make another story</button><a href="#games" class="button light-button">More games</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-wrap demo-footer"><a href="index.html">Back to the Pippo website</a></footer>
+  <dialog id="level-dialog" aria-labelledby="level-title">
+    <div class="dialog-head"><h2 id="level-title">Counting levels</h2><button type="button" id="close-levels" class="icon-button" aria-label="Close levels">×</button></div>
+    <p>Which group of numbers would you like to try?</p>
+    <div id="level-options" class="level-options"></div>
+  </dialog>
+  <noscript><p class="demo-wrap">Enable JavaScript to play, or <a href="index.html">return to the Pippo website</a>.</p></noscript>
+</body>
+</html>
