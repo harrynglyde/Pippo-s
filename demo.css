@@ -83,3 +83,59 @@
 .demo-footer a{text-underline-offset:.21em}
 @media(max-width:760px){.demo-wrap{width:min(100% - 2rem,600px)}.demo-topbar{grid-template-columns:1fr auto;padding-block:.55rem;row-gap:.28rem;min-height:0}.demo-nav{grid-column:1/-1;justify-content:center;grid-row:2}.demo-nav a{flex:1;padding:.4rem .55rem;max-width:170px}.grown-link{grid-column:2;grid-row:1}.demo-home{grid-template-columns:1fr;gap:.2rem;padding:1rem 1.35rem 2rem;text-align:center;min-height:0}.demo-garden canvas{width:min(86%,310px);transform:translateY(-4%)}.demo-garden::before{inset:auto 0 6% 0}.demo-home-actions{justify-content:center}.talk-layout{grid-template-columns:1fr;gap:.65rem}.talk-mascot{min-height:0;border-radius:20px}.talk-mascot canvas{width:146px}.talk-mascot::before{inset:auto calc(50% - 116px) 22% calc(50% - 116px)}.talk-mascot p{margin:0 0 .25rem;font-size:1.11rem}.talk-panel{padding:.85rem;border-radius:20px}.messages{min-height:160px;max-height:270px}.ask-options button{padding:.25rem .2rem;font-size:.97rem}.stage-bar{padding:.65rem .7rem;gap:.45rem}.game-back,.level-button{font-size:.96rem;padding-inline:.5rem}.game-content{padding:1.35rem .85rem;min-height:343px}.demo-card strong{font-size:1.36rem}.demo-card small{font-size:.92rem}.demo-card>span{padding:.7rem}.demo-library{gap:.7rem}.story-options button{min-width:111px;min-height:99px;padding:.45rem;font-size:1.04rem}.story-options button span{font-size:1.9rem}}
 @media(max-width:380px){.demo-wrap{width:calc(100% - 1.3rem)}.demo-home-actions .button{width:100%}.talk-panel{padding:.68rem}.count-answers{gap:.42rem}.level-options{grid-template-columns:1fr}.level-options button{min-height:54px}}
+
+.demo-topbar .header-actions{justify-self:end}
+@media(max-width:760px){.demo-topbar .header-actions{grid-row:1;grid-column:2}}
+
+[data-theme="light"] .demo-body{background:var(--paper);color:var(--ink)}
+[data-theme="light"] .demo-header{background:#f6f4e8;border-color:var(--edge)}
+[data-theme="light"] .demo-topbar .brand,
+[data-theme="light"] .grown-link{color:var(--green)}
+[data-theme="light"] .demo-nav a:hover,
+[data-theme="light"] .demo-nav a[aria-current=page],
+[data-theme="light"] .grown-link:hover{background:#e4eed9;border-color:#b9cdb8}
+[data-theme="light"] .demo-label,
+[data-theme="light"] .demo-welcome p,
+[data-theme="light"] .demo-section-title p,
+[data-theme="light"] .talk-mascot p,
+[data-theme="light"] .demo-card small,
+[data-theme="light"] .stage-bar p,
+[data-theme="light"] .demo-footer{color:var(--muted)}
+[data-theme="light"] .demo-body :focus-visible{outline-color:#7653bf}
+[data-theme="light"] .demo-home,
+[data-theme="light"] .talk-mascot{background:radial-gradient(ellipse at 30% 62%,#eef5df,#deeccc 65%);border-color:#bcccba}
+[data-theme="light"] .demo-home{box-shadow:0 10px 24px #233d2114}
+[data-theme="light"] .demo-card{background:#fffdf6;border-color:var(--edge);box-shadow:0 6px 0 #e4e9db}
+[data-theme="light"] .game-stage{border-color:#bcccba}
+[data-theme="light"] .stage-bar{background:#e4eed9}
+[data-theme="light"] .game-back,
+[data-theme="light"] .level-button{background:#fffdf6;border-color:#a8bea9;color:var(--green)}
+[data-theme="light"] .game-back:hover,
+[data-theme="light"] .level-button:hover{background:#f2f5e9}
+
+[data-theme="dark"] .demo-body{background:var(--paper);color:var(--ink)}
+[data-theme="dark"] .talk-panel,
+[data-theme="dark"] .game-content{background:var(--surface-muted);border-color:var(--edge)}
+[data-theme="dark"] .messages{scrollbar-color:#8ba996 transparent}
+[data-theme="dark"] .message{background:#2c4b38}
+[data-theme="dark"] .message.from-user{background:#453853}
+[data-theme="dark"] .message strong{color:var(--green)}
+[data-theme="dark"] .message.from-user strong{color:#e5cbff}
+[data-theme="dark"] .ask-options{border-color:var(--edge)}
+[data-theme="dark"] .ask-options button,
+[data-theme="dark"] .voice-button,
+[data-theme="dark"] .level-options button,
+[data-theme="dark"] .count-answers button{background:var(--surface-hover);border-color:#769380;color:var(--ink)}
+[data-theme="dark"] .ask-options button:hover,
+[data-theme="dark"] .voice-button:hover,
+[data-theme="dark"] .level-options button:hover,
+[data-theme="dark"] .count-answers button:hover:not(:disabled){background:#446451}
+[data-theme="dark"] .level-options button[aria-pressed=true],
+[data-theme="dark"] .count-answers button.correct{background:var(--action);border-color:var(--action);color:var(--action-ink)}
+[data-theme="dark"] .count-answers button.incorrect{background:#624531;border-color:#d5a47f;color:#ffe4c8}
+[data-theme="dark"] .game-feedback{color:var(--green)}
+[data-theme="dark"] .story-options button{background:#433750;border-color:#9079a8;color:#f0dcff}
+[data-theme="dark"] .story-options button:hover{background:#544365}
+[data-theme="dark"] .talk-panel :focus-visible,
+[data-theme="dark"] .game-content :focus-visible,
+[data-theme="dark"] #level-dialog :focus-visible{outline-color:#ffe095}

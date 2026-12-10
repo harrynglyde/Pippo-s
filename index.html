@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet Pippo, a voice buddy for children ages 3–10. Try a browser activity and see how Pippo works on Windows.">
+  <meta name="description" content="Pippo is a voice-powered learning and play companion for ages 4–12. Explore games, stories, age-appropriate conversation, and grown-up controls.">
   <meta name="robots" content="noindex, nofollow">
-  <title>Pippo · Little moments, big discoveries</title>
+  <title>Pippo · Talk, play, and find out why</title>
   <link rel="icon" href="assets/sprout.png">
   <link rel="preload" href="assets/baloo.ttf" as="font" type="font/ttf" crossorigin>
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="site.css">
   <script defer src="assets/media.js"></script>
   <script defer src="site.js"></script>
@@ -17,20 +18,24 @@
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="index.html" aria-label="Pippo home"><img src="assets/sprout.png" width="44" height="44" alt="">Pippo</a>
-      <nav aria-label="Main navigation"><a href="#watch">Watch</a><a href="#activities">Activities</a><a href="#parents">For parents</a></nav>
-      <a class="button small" href="try.html">Try Pippo</a>
+      <nav aria-label="Main navigation"><a href="index.html#activities">Activities</a><a href="index.html#parents">For parents</a><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a><a href="support.html">Support</a></nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden></button>
+        <a class="button small" href="try.html">Try Pippo</a>
+      </div>
     </div>
   </header>
+
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">A voice buddy for ages 3–10</p>
-        <h1 id="hero-title">Little moments,<br><span>big discoveries.</span></h1>
-        <p>Ask a question, count together, or dream up a story. Pippo makes room for the little things children are curious about.</p>
+        <p class="eyebrow">Voice-powered learning and play for ages 4–12</p>
+        <h1 id="hero-title">Talk, play, and <span>find out why.</span></h1>
+        <p>Count with Pippo, make up a story, or play a family round of chess. From a first “How many?” to a thoughtful “But why?”, Pippo meets children where they are.</p>
         <div class="hero-actions">
           <a class="button" href="try.html">Try Pippo in your browser</a>
-          <button class="button secondary" type="button" data-video="trailer">Watch the trailer</button>
+          <a class="button secondary" href="#watch">Watch Pippo play</a>
         </div>
       </div>
       <figure class="hero-art">
@@ -39,31 +44,39 @@
       </figure>
     </section>
 
-    <section class="see-band" id="watch" aria-labelledby="watch-title">
-      <div class="wrap feature">
-        <button class="video-poster" type="button" data-video="trailer" aria-label="Play the Pippo trailer">
-          <img src="media/home-dark.webp" width="1600" height="900" alt="The Pippo home screen on Windows" loading="lazy" decoding="async">
-          <span class="play-dot" aria-hidden="true">▶</span>
-        </button>
-        <div class="feature-copy">
-          <p class="eyebrow">Recorded in the Windows app</p>
-          <h2 id="watch-title">See how Pippo plays.</h2>
-          <p>Watch a real conversation, see how games respond, and get to know the controls grown-ups use.</p>
-          <ul class="watch-list">
-            <li><button type="button" data-video="trailer">Pippo trailer <span data-duration="trailer">1:24</span></button></li>
-            <li><button type="button" data-video="product-demo">Complete walkthrough <span data-duration="product-demo">6:38</span></button></li>
-            <li><button type="button" data-video="windows-setup">First-time Windows setup <span data-duration="windows-setup">1:13</span></button></li>
-            <li><button type="button" data-video="parent-settings">Find parent settings <span data-duration="parent-settings">0:40</span></button></li>
-          </ul>
+    <section class="wrap age-section" id="ages" aria-labelledby="age-title">
+      <div class="section-head"><div><h2 id="age-title">Room to grow</h2><p>Set an age in each child’s profile. Pippo adjusts how it explains things and where games start.</p></div></div>
+      <div class="age-grid">
+        <article class="age-card little"><p class="eyebrow">Ages 3–4</p><h3>Little</h3><p>Short sentences, familiar examples, and things to see and tap. Try counting apples or finding the right picture.</p></article>
+        <article class="age-card young"><p class="eyebrow">Ages 5–6</p><h3>Young</h3><p>Simple explanations with an everyday example. Explore letter sounds, spelling, patterns, and early sums.</p></article>
+        <article class="age-card big"><p class="eyebrow">Ages 7–12</p><h3>Big Kid</h3><p>More detail and the reason why. Try harder number puzzles, richer word challenges, or a full game of chess.</p></article>
+      </div>
+    </section>
+
+    <section class="screen-section" id="voice" aria-labelledby="voice-title">
+      <div class="wrap screen-grid">
+        <div>
+          <p class="eyebrow">Pippo Brain and voice</p>
+          <h2 id="voice-title">A conversation at their pace</h2>
+          <p>Children can ask out loud or type. Pippo can wait through a pause, ask for a clearer repeat, and let a child interrupt. The Sprout shows when it’s resting, listening, thinking, or speaking.</p>
+          <p>Pippo Brain runs on the device after a one-time download. Pippo’s own voice can sound playful during a game and gentler for a bedtime rhyme.</p>
         </div>
+        <figure class="app-screen"><img src="media/voice-speaking.webp" width="1600" height="900" alt="Pippo’s Sprout showing the speaking state in an earlier Windows build" loading="lazy"><figcaption>Speaking state from an earlier Windows build</figcaption></figure>
       </div>
     </section>
 
     <section class="wrap activities" id="activities" aria-labelledby="activity-title">
       <div class="section-head">
-        <div><h2 id="activity-title">Find something fun to do.</h2><p>Explore the games and activities in the Windows app.</p></div>
+        <div><h2 id="activity-title">Find something fun to do</h2><p>Build a skill, play a family match, or make up a story together.</p></div>
         <a class="button secondary" href="try.html#games">Play a browser activity</a>
       </div>
+      <div class="feature-grid">
+        <article><h3>Learn by playing</h3><p>Practice counting, math, spelling, memory, and more. Leveled games have up to 50 levels, with stars and progress saved to each child’s profile.</p></article>
+        <article><h3>Play with the family</h3><p>Choose a difficulty, play against Pippo, or pass the device for games like Chess, Dama, and Snakes and Ladders. Some activities support teams or several players.</p></article>
+        <article><h3>Make, move, and unwind</h3><p>Tell a story together, trade knock-knock jokes, try a riddle, or ask for a song or lullaby. Follow a daily routine or make space for Freeze Dance.</p></article>
+      </div>
+      <h3 class="gallery-title">Activity videos</h3>
+      <p class="gallery-note">Recorded in an earlier Windows build with Pippo’s earlier voice.</p>
       <div class="filters" role="group" aria-label="Filter activities" id="filters"></div>
       <p id="activity-status" class="sr-only" role="status"></p>
       <div class="activity-grid" id="activity-grid"></div>
@@ -71,48 +84,69 @@
       <noscript><p>Enable JavaScript to browse the activity videos and use the interactive preview.</p></noscript>
     </section>
 
+    <section class="see-band" id="watch" aria-labelledby="watch-title">
+      <div class="wrap feature">
+        <button class="video-poster" type="button" data-video="trailer" aria-label="Play the Pippo trailer">
+          <img src="media/home-dark.webp" width="1600" height="900" alt="The Pippo home screen in an earlier Windows build" loading="lazy" decoding="async">
+          <span class="play-dot" aria-hidden="true">▶</span>
+        </button>
+        <div class="feature-copy">
+          <h2 id="watch-title">See how Pippo plays</h2>
+          <p>These recordings show Pippo in action on an earlier Windows build. You’ll hear its earlier voice and may see different screens or setup steps.</p>
+          <ul class="watch-list">
+            <li><button type="button" data-video="trailer">Pippo trailer <span data-duration="trailer">1:24</span></button></li>
+            <li><button type="button" data-video="product-demo">Complete walkthrough <span data-duration="product-demo">6:38</span></button></li>
+            <li><button type="button" data-video="windows-setup">Earlier Windows setup <span data-duration="windows-setup">1:13</span></button></li>
+            <li><button type="button" data-video="parent-settings">Find parent settings <span data-duration="parent-settings">0:40</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="screen-section" aria-labelledby="screens-title">
       <div class="wrap screen-grid">
         <div>
-          <p class="eyebrow">Inside the app</p>
-          <h2 id="screens-title">A space for kids. Controls for grown-ups.</h2>
-          <p>Pippo’s mascot shows when it’s resting, listening, thinking, or speaking. Grown-ups can set up profiles and manage the app from the gear menu.</p>
+          <h2 id="screens-title">A look inside the Windows app</h2>
+          <p>Explore earlier Windows screenshots in light and dark mode, including the layout at smaller window sizes.</p>
           <div id="screen-options" class="filters" role="group" aria-label="Choose an app screenshot"></div>
         </div>
-        <figure class="app-screen"><img id="screen-image" src="media/home-light.webp" width="1600" height="900" alt="Pippo Home in light mode" loading="lazy"><figcaption id="screen-caption">Pippo Home in light mode</figcaption></figure>
+        <figure class="app-screen"><img id="screen-image" src="media/home-light.webp" width="1600" height="900" alt="Earlier Windows Home screen in light mode" loading="lazy"><figcaption id="screen-caption">Earlier Windows Home screen in light mode</figcaption></figure>
       </div>
     </section>
 
     <section class="wrap parent-section" id="parents" aria-labelledby="parents-title">
       <div class="parent-copy">
         <p class="eyebrow">For parents</p>
-        <h2 id="parents-title">Know what’s happening behind the play.</h2>
-        <p>Set up a profile for each child, choose when Pippo listens, and review conversation history in grown-up settings.</p>
-        <button class="button secondary" type="button" data-video="parent-settings">Watch the parent settings guide</button>
+        <h2 id="parents-title">Make Pippo yours</h2>
+        <p>Give each child a profile. In grown-up settings, choose when Pippo listens, adjust how long it waits for a reply, and manage saved chats, stories, and remembered details.</p>
+        <div class="parent-links"><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a><a href="support.html">Support</a></div>
       </div>
       <div class="faq">
-        <details open><summary>What does the browser demo use?</summary><p>It uses buttons, scripted replies, and optional recordings of Pippo’s voice. It has no microphone access, account, or chat history. Demo progress resets when you reload.</p></details>
-        <details><summary>Where does the Windows app process conversations?</summary><p>When you choose the local brain, speech and text are processed on your computer. The optional Claude and OpenAI modes send conversation text and relevant profile context to the chosen provider. Microphone audio is processed in memory, and grown-ups can review or delete the text history kept on the computer.</p></details>
-        <details><summary>What does Pippo need to run on Windows?</summary><p>The desktop build has been tested on 64-bit Windows 11 with 16 GB of memory. The app folder takes roughly 4 GB before the local model download. Local mode uses Ollama. An NVIDIA graphics card can speed up processing. Setup and hardware checks continue in the beta.</p></details>
-        <details><summary>How do the grown-up controls work?</summary><p>Hold the gear for two seconds to open settings. From there you can change child profiles, choose listening and voice options, and manage chat history. Pippo’s replies can make mistakes, so use it with a grown-up nearby.</p></details>
-        <details><summary>When can we download Pippo? Is there a price?</summary><p>The Windows beta and early-access registration are in preparation. Pricing has yet to be announced. The browser preview is available to explore here.</p></details>
+        <details open><summary>Where can my child use Pippo?</summary><p>The full Windows app runs on a PC. There is also a native iPhone and iPad app. For access and device requirements, see <a href="support.html#devices">supported devices</a>. The browser preview works on phones, tablets, and computers.</p></details>
+        <details><summary>Can Pippo work offline?</summary><p>Yes, with the local brain and voice installed and on-device speech recognition available. On Windows, a grown-up can choose Claude or OpenAI for some replies. See <a href="privacy.html#online">what optional providers receive</a>.</p></details>
+        <details><summary>What can my child try in the browser?</summary><p>Try Counting, Make a Story, or a scripted chat with recorded replies. The preview doesn’t use the microphone or save activity progress.</p></details>
+        <details><summary>How do I open grown-up settings?</summary><p>Hold the gear for two seconds in the app. See <a href="support.html">Support</a> for setup, model downloads, and help with sound or conversation.</p></details>
       </div>
     </section>
 
-    <section class="access-band" id="early-access" aria-labelledby="access-title">
+    <section class="access-band" aria-labelledby="access-title">
       <div class="wrap access-row">
-        <div><h2 id="access-title">Try a little Pippo today.</h2><p>The browser preview is ready to play while the Windows beta is in preparation.</p></div>
+        <div><h2 id="access-title">Pick something to try</h2><p>Count together, choose a story, or hear a recorded reply.</p></div>
         <a class="button sunny" href="try.html">Open the browser preview</a>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><a class="brand" href="index.html"><img src="assets/sprout.png" width="36" height="36" alt="">Pippo</a><a href="#parents">Privacy and setup</a><a href="#watch">Product videos</a></footer>
 
   <dialog id="video-dialog" aria-labelledby="video-title">
     <div class="dialog-head"><h2 id="video-title">Pippo video</h2><button class="icon-button" type="button" id="close-video" aria-label="Close video">×</button></div>
     <video id="feature-video" controls playsinline preload="metadata" aria-label="Pippo video"></video>
     <div id="video-chapters" class="video-chapters" aria-label="Video chapters" hidden></div>
-    <p class="dialog-note">Recorded in the Windows app. English captions are on by default.</p>
+    <p class="dialog-note" role="status">Earlier Windows recording. English captions are on by default.</p>
   </dialog>
+
+  <footer class="wrap footer">
+    <a class="brand" href="index.html"><img src="assets/sprout.png" width="36" height="36" alt="">Pippo</a>
+    <nav aria-label="Footer navigation"><a href="index.html#watch">Product videos</a><a href="privacy.html">Privacy</a><a href="safety.html">Safety</a><a href="support.html">Support</a></nav>
+  </footer>
 </body>
 </html>

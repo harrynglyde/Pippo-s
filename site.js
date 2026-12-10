@@ -70,12 +70,12 @@ more.addEventListener("click", () => {
 renderActivities();
 
 const views = [
-  ["home-light", "Light mode", "Pippo Home in light mode"],
-  ["home-dark", "Dark mode", "Pippo Home in dark mode"],
-  ["voice-speaking", "Voice", "Pippo speaking on Windows"],
-  ["child-profiles", "Profiles", "Choosing between two fictional child profiles"],
-  ["home-tablet-landscape", "Tablet layout", "Pippo’s responsive layout at tablet width in the Windows app"],
-  ["home-phone-portrait", "Phone layout", "Pippo’s responsive layout at phone width in the Windows app"],
+  ["home-light", "Light mode", "Earlier Windows Home screen in light mode"],
+  ["home-dark", "Dark mode", "Earlier Windows Home screen in dark mode"],
+  ["voice-speaking", "Speaking", "Pippo’s speaking state in an earlier Windows build"],
+  ["child-profiles", "Profiles", "Fictional child profiles in an earlier Windows build"],
+  ["home-tablet-landscape", "Tablet width", "Earlier Windows layout at tablet width"],
+  ["home-phone-portrait", "Phone width", "Earlier Windows layout at phone width"],
 ];
 const viewOptions = document.getElementById("screen-options");
 for (const [id, label, description] of views) {
@@ -126,7 +126,7 @@ function openRecording(key, trigger) {
     chapters.append(button);
   }
   chapters.hidden = !video.chapters.length;
-  note.textContent = "Recorded in the Windows app. English captions are on by default.";
+  note.textContent = "Earlier Windows recording with Pippo’s previous voice. English captions are on by default.";
   player.addEventListener("error", () => { note.textContent = "This video could not load. Close the player and try again."; }, { once: true });
   dialog.showModal();
   player.play().catch(() => {});

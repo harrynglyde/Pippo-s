@@ -50,7 +50,7 @@ window.BuddyMascot = (function () {
   }
 
   // draw Pippo centred in a w x h box; level 0..1 = loudness of whoever is talking
-  function draw(ctx, w, h, state, level, t) {
+  function draw(ctx, w, h, state, level, t, feeling) {
     const cx = w / 2, cy = h * 0.58, r = Math.min(w, h) * 0.3;
     ctx.clearRect(0, 0, w, h);
     const breathe = state === "resting" || state === "idle" ? 1 + 0.03 * Math.sin(t * 1.3) : 1;
@@ -84,10 +84,14 @@ window.BuddyMascot = (function () {
     ctx.beginPath();  // shine
     ctx.ellipse(cx - r * 0.42, cy - r * 0.48, r * 0.24, r * 0.13, -0.45, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.fill();
-    face(ctx, cx, cy + r * 0.04, r, state, level, t);
+    face(ctx, cx, cy + r * 0.04, r, state, level, t, feeling);
   }
 
-  function face(ctx, cx, cy, r, state, level, t) {
+  // While Pippo speaks, the face shows the sentence's mood (the shared rule voice_moods):
+  // joyful / excited happy eyes, playful a wink, tender soft eyes, sad worried brows, laugh both.
+  function face(ctx, cx, cy, r, state, level, t, feeling) {
+    const mood = state === "speaking" ? (feeling || "everyday") : "everyday";
+    const happy = mood === "joyful" || mood === "excited" || mood === "laugh";
     ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineCap = "round";
     const ex = r * 0.34, ey = cy - r * 0.12;
     for (const s of [-1, 1]) {  // cheeks
@@ -99,6 +103,20 @@ window.BuddyMascot = (function () {
     const blink = !closed && (t % 4.2) < 0.13;
     for (const s of [-1, 1]) {
       const x = cx + s * ex + (state === "thinking" ? r * 0.06 : 0), y = ey - (state === "thinking" ? r * 0.07 : 0);
+      if (happy || (mood === "playful" && s === 1)) {  // ^ ^ (or a wink)
+        ctx.lineWidth = r * 0.06;
+        ctx.beginPath(); ctx.arc(x, y + r * 0.04, r * 0.1, 1.15 * Math.PI, 1.85 * Math.PI); ctx.stroke();
+        continue;
+      }
+      if (mood === "tender") {  // soft, half-closed
+        ctx.lineWidth = r * 0.06;
+        ctx.beginPath(); ctx.arc(x, y - r * 0.03, r * 0.09, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+        continue;
+      }
+      if (mood === "sad") {  // a worried brow over each eye
+        ctx.lineWidth = r * 0.045;
+        ctx.beginPath(); ctx.moveTo(x - s * r * 0.11, y - r * 0.15); ctx.lineTo(x + s * r * 0.07, y - r * 0.21); ctx.stroke();
+      }
       if (closed || state === "idle" || blink) {
         ctx.lineWidth = r * 0.06;
         ctx.beginPath();
@@ -113,7 +131,9 @@ window.BuddyMascot = (function () {
       }
     }
     ctx.lineWidth = r * 0.06;
-    if (state === "speaking" && level > 0.04) {
+    if (mood === "laugh") {  // a big open laugh
+      ctx.beginPath(); ctx.ellipse(cx, cy + r * 0.27, r * 0.2, r * (0.14 + level * 0.1), 0, 0, Math.PI); ctx.fill();
+    } else if (state === "speaking" && level > 0.04) {
       const open = r * (0.06 + level * 0.22);
       ctx.beginPath(); ctx.ellipse(cx, cy + r * 0.27, r * 0.17, open, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.ellipse(cx, cy + r * 0.27 + open * 0.45, r * 0.09, open * 0.35, 0, 0, Math.PI * 2);
@@ -148,16 +168,17 @@ window.BuddyMascot = (function () {
   // the live avatar (the "avatar hook" in app.js: mount / setState / setLevel / onBotText)
   function avatar(canvas) {
     const ctx = canvas.getContext("2d");
-    let state = "idle", level = 0, smooth = 0, t = 0;
+    let state = "idle", level = 0, smooth = 0, t = 0, feeling = "everyday";
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function frame() {
       t += still ? 0 : 1 / 60;
       smooth += (level - smooth) * 0.25;
-      draw(ctx, canvas.width, canvas.height, state, smooth, t);
+      draw(ctx, canvas.width, canvas.height, state, smooth, t, feeling);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
-    return { mount() {}, setState(s) { state = s; }, setLevel(l) { level = l; }, onBotText() {}, botAudioStream: null };
+    return { mount() {}, setState(s) { state = s; }, setLevel(l) { level = l; }, setFeeling(f) { feeling = f || "everyday"; },
+             onBotText() {}, botAudioStream: null };
   }
 
   // a small still picture (the brand mark next to "Pippo")

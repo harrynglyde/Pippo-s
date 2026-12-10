@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Pippo handles speech, child profiles, saved conversations, and optional online AI.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Privacy · Pippo</title>
+  <link rel="icon" href="assets/sprout.png">
+  <link rel="preload" href="assets/baloo.ttf" as="font" type="font/ttf" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="Pippo home"><img src="assets/sprout.png" width="44" height="44" alt="">Pippo</a>
+      <nav aria-label="Main navigation"><a href="index.html#activities">Activities</a><a href="index.html#parents">For parents</a><a href="privacy.html" aria-current="page">Privacy</a><a href="safety.html">Safety</a><a href="support.html">Support</a></nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden></button>
+        <a class="button small" href="try.html">Try Pippo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap guide-page">
+    <div class="guide-intro"><h1>Privacy</h1><p>Here’s what stays on your device, what you can choose to save, and what changes if you turn on an online AI provider.</p></div>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="On this page"><h2>On this page</h2><a href="#local">Listening and speaking</a><a href="#profiles">Profiles and learning progress</a><a href="#history">Chat history, stories, and deletion</a><a href="#private-details">Personal information checks</a><a href="#online">Optional online AI on Windows</a><a href="#downloads">Brain and voice downloads</a><a href="#preview">This site and the browser preview</a></nav>
+      <div class="guide-content">
+        <section id="local"><h2>Listening and speaking</h2><p>Pippo uses the microphone when listening is on. With wake-word listening, it listens for “Pippo” before treating speech as a conversation. Turn the mic off to stop voice input. Typing remains available.</p><p>On Windows, speech recognition runs locally with Whisper. The native iPhone and iPad app requests Apple’s on-device English speech recognition and needs the device to support it. Both apps make Pippo’s voice locally. Saved conversations contain text, not microphone recordings.</p></section>
+        <section id="profiles"><h2>Profiles and learning progress</h2><p>A profile can include a child’s name, age, interests, name pronunciation, and listening preferences. Pippo uses the age for conversation and starting difficulty. Game progress is stored separately for each profile on the device.</p><p><strong>What Pippo remembers</strong> is separate from chat history and starts off. If enabled, Pippo can carry forward short details such as favorite animals. A grown-up can review, edit, or delete them. Switching this off stops Pippo from saving or using those details, and previously saved details can still be removed in settings.</p></section>
+        <section id="history"><h2>Chat history, stories, and deletion</h2><p>Pippo can use recent turns to follow a conversation, even when saving chat history is off. Chat saving is on by default on Windows and off by default in the native iPhone and iPad app. The native app keeps up to 200 saved messages per child and stores parent history in protected app storage excluded from backup.</p><p>Hold the gear for two seconds to review or delete saved history. Turning off saving stops new entries. Use Delete to remove existing entries and clear the affected live chat. Saved stories have their own switch and delete controls. Stories created while story saving is off are available for that session.</p><p>Windows keeps its settings, chat text, and progress in Pippo’s local app data folder. Deleting a chat in Pippo affects its local copy. If you used an online provider, that provider handles any copies it received under its own policies.</p></section>
+        <section id="private-details"><h2>Personal information checks</h2><p>Pippo looks for patterns such as phone numbers, street addresses, email addresses, and passwords. When it detects private information, it can replace the turn with an omission message before it reaches the screen, saved history, or AI model. Pippo also checks generated replies for requests to share private details.</p><p>These checks can miss unusual wording or a misheard phrase. Use a nickname if you prefer, and remind children that Pippo doesn’t need their address, school, or passwords.</p></section>
+        <section id="online"><h2>Optional online AI on Windows</h2><p>Choose <strong>On this computer</strong> to use Pippo Brain locally. If a grown-up enables Claude or OpenAI with an API key, the chosen provider gets the text needed for model-generated turns. This can include the current question, recent conversation text, and profile context such as the child’s name and age. Recognized private details are screened first.</p><p>The provider receives text for those replies while microphone audio and voice synthesis remain on the device. Some game, math, and safety replies are handled directly by Pippo. The native iPhone and iPad app uses the local brain.</p><p>Review the provider’s policy before enabling an online mode. <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a> · <a href="https://openai.com/policies/privacy-policy/">OpenAI privacy policy</a></p></section>
+        <section id="downloads"><h2>Brain and voice downloads</h2><p>The apps download needed versions of Pippo Brain and the voice pack from Hugging Face and check the files before use. A download request goes to the model host and carries normal connection information, such as your IP address. Pippo’s download request doesn’t include child profiles, chats, or microphone audio. Once the packs are installed, local replies can work offline.</p></section>
+        <section id="preview"><h2>This site and the browser preview</h2><p>The preview uses buttons, scripted replies, and optional prerecorded audio from an earlier Pippo voice. It doesn’t ask for microphone access, a child profile, or chat input. Activity state resets when you reload. Your browser can remember your light or dark preference on this device. The site serves pages and media and may use sign-in to control access. The host may process basic connection data to deliver the site.</p></section>
+        <aside class="guide-callout"><h2>Privacy questions</h2><p>Contact Pippo support. Please leave children’s names, recordings, and other identifying details out of your message.</p><p><a href="mailto:harrynglyde@gmail.com">harrynglyde@gmail.com</a></p></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="brand" href="index.html"><img src="assets/sprout.png" width="36" height="36" alt="">Pippo</a>
+    <nav aria-label="Footer navigation"><a href="index.html#watch">Product videos</a><a href="privacy.html" aria-current="page">Privacy</a><a href="safety.html">Safety</a><a href="support.html">Support</a></nav>
+  </footer>
+</body>
+</html>
