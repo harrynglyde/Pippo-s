@@ -1,0 +1,9 @@
+Twinkle, Twinkle, Little Star
+
+Pippo’s piano arrangement of the traditional melody. This browser preview
+uses the opening 24 seconds with a short fade.
+
+Piano samples are from Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0.
+The samples were pitch-mapped and used to render the piano arrangement.
+https://github.com/sfzinstruments/SalamanderGrandPiano
+https://creativecommons.org/licenses/by/3.0/
